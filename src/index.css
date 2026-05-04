@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Noto Sans TC", "Inter", system-ui, -apple-system, "Segoe UI",
+    Roboto, sans-serif;
+  --font-mono: ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
+
+  /* Boyo brand palette — deep navy primary, warm orange accent, cream surfaces */
+  --color-boyo-navy-50: #f1f4f9;
+  --color-boyo-navy-100: #dde4ee;
+  --color-boyo-navy-200: #b5c4d9;
+  --color-boyo-navy-300: #7e94b5;
+  --color-boyo-navy-400: #4d6485;
+  --color-boyo-navy-500: #2f4364;
+  --color-boyo-navy-600: #1f3052;
+  --color-boyo-navy-700: #182742;
+  --color-boyo-navy-800: #111d33;
+  --color-boyo-navy-900: #0a1325;
+
+  --color-boyo-orange-50: #fff5ef;
+  --color-boyo-orange-100: #ffe5d3;
+  --color-boyo-orange-200: #ffc6a3;
+  --color-boyo-orange-300: #ff9d6a;
+  --color-boyo-orange-400: #ff7a3d;
+  --color-boyo-orange-500: #ec5a1f;
+  --color-boyo-orange-600: #c84612;
+  --color-boyo-orange-700: #9b3610;
+
+  --color-boyo-cream-50: #fbf9f4;
+  --color-boyo-cream-100: #f5f1e7;
+  --color-boyo-cream-200: #ebe4d2;
+
+  --color-boyo-teal-400: #4cb5ac;
+  --color-boyo-teal-500: #2f9c92;
+
+  /* Semantic tokens */
+  --color-bg: #ffffff;
+  --color-surface: #fbf9f4;
+  --color-surface-muted: #f5f1e7;
+  --color-border: #e5e0d2;
+  --color-border-strong: #d3cbb6;
+  --color-fg: #1a2238;
+  --color-fg-muted: #5a6376;
+  --color-primary: #1f3052;
+  --color-primary-fg: #ffffff;
+  --color-accent: #ec5a1f;
+  --color-accent-fg: #ffffff;
+  --color-success: #2f9c92;
+  --color-danger: #c0392b;
+
+  --radius-card: 0.875rem;
+  --radius-pill: 9999px;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  button {
+    font: inherit;
+    cursor: pointer;
+  }
+
+  input,
+  textarea {
+    font: inherit;
+  }
+}
+
+/* Reusable utilities */
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-[var(--color-primary)] px-5 py-2.5 text-sm font-medium text-[var(--color-primary-fg)] transition hover:bg-[#162540] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-accent {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-[var(--color-accent)] px-5 py-2.5 text-sm font-medium text-[var(--color-accent-fg)] transition hover:bg-[var(--color-boyo-orange-600)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-[var(--color-fg-muted)] transition hover:bg-[var(--color-surface-muted)] hover:text-[var(--color-fg)];
+  }
+
+  .card {
+    @apply rounded-[var(--radius-card)] border border-[var(--color-border)] bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)];
+  }
+
+  .input-base {
+    @apply w-full rounded-xl border border-[var(--color-border)] bg-white px-4 py-2.5 text-sm transition focus:border-[var(--color-primary)] focus:outline-none focus:ring-4 focus:ring-[var(--color-boyo-navy-100)];
+  }
+}
